@@ -85,7 +85,24 @@ export default function ContactPage() {
                   Phone
                 </p>
 
-                <p>{siteConfig.phone}</p>
+                <div className="space-y-1">
+                  <p>
+                    <a
+                      href={`tel:${siteConfig.phoneRaw}`}
+                      className="hover:text-[#f26522] transition duration-300"
+                    >
+                      {siteConfig.phone}
+                    </a>
+                  </p>
+                  <p>
+                    <a
+                      href={`tel:${siteConfig.phone2Raw}`}
+                      className="hover:text-[#f26522] transition duration-300"
+                    >
+                      {siteConfig.phone2}
+                    </a>
+                  </p>
+                </div>
               </div>
 
               <div>

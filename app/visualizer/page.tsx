@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { 
   UploadCloud, 
   Sparkles, 
@@ -8,147 +8,117 @@ import {
   Download, 
   Image as ImageIcon, 
   X, 
-  AlertTriangle, 
-  ArrowRight,
-  HelpCircle
+  Check, 
+  Palette,
+  Eye,
+  Maximize2,
+  Sliders,
+  Move
 } from "lucide-react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import FloatingCTA from "../components/FloatingCTA";
-import Script from "next/script";
+
+const CURTAIN_TYPES = [
+  "Pleated Curtains",
+  "Eyelet / Grommet Curtains",
+  "Ripple Fold Curtains",
+  "Linen Sheer Curtains",
+  "Blackout Drapes",
+  "Roman Blinds",
+  "Roller Blinds",
+  "Wooden Venetian Blinds",
+];
+
+const COLOR_PALETTE = [
+  { name: "Warm Beige", hex: "#D8C9B5" },
+  { name: "Royal Navy Blue", hex: "#1F305E" },
+  { name: "Emerald Green", hex: "#046307" },
+  { name: "Charcoal Grey", hex: "#3A3A3A" },
+  { name: "Alabaster White", hex: "#F5F5F0" },
+  { name: "Creamy Ivory", hex: "#FFFDF6" },
+  { name: "Terracotta Rust", hex: "#C17F5F" },
+  { name: "Dusty Rose", hex: "#C08A8A" },
+  { name: "Champagne Gold", hex: "#D4AF37" },
+  { name: "Soft Caramel", hex: "#C68B59" },
+  { name: "Sage Mist", hex: "#8F9779" },
+  { name: "Teal Ocean", hex: "#1B4D4F" },
+];
+
+const DEMO_ROOM = "/images/visualizer/demo-room.png";
 
 export default function VisualizerPage() {
-  const [prompt, setPrompt] = useState("");
-  const [image, setImage] = useState("");
-  const [uploadedImage, setUploadedImage] = useState<string>("");
+  const [uploadedImage, setUploadedImage] = useState<string>(DEMO_ROOM);
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
+  const [curtainType, setCurtainType] = useState<string>("Pleated Curtains");
+  const [selectedColor, setSelectedColor] = useState<string>(COLOR_PALETTE[0].name);
+  const [selectedColorHex, setSelectedColorHex] = useState<string>(COLOR_PALETTE[0].hex);
+  const [customColor, setCustomColor] = useState<string>("#D8C9B5");
+  const [customText, setCustomText] = useState<string>("");
+
+  // Normalized window box: x, y, width, height (0 to 1)
+  const [windowBox, setWindowBox] = useState({ x: 0.22, y: 0.08, width: 0.56, height: 0.76 });
+
   const [loading, setLoading] = useState(false);
-  const [loadingStep, setLoadingStep] = useState(0);
-  const [error, setError] = useState("");
-  const [countdown, setCountdown] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
+  const [generatedImage, setGeneratedImage] = useState<string>("");
+  const [error, setError] = useState<string>("");
+  const [isComparingOriginal, setIsComparingOriginal] = useState(false);
+
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const imageContainerRef = useRef<HTMLDivElement>(null);
 
-  // Pre-populate prompt from URL query parameter
+  // Load demo room blob on initial load if needed
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const params = new URLSearchParams(window.location.search);
-      const urlPrompt = params.get("prompt");
-      if (urlPrompt) {
-        setPrompt(urlPrompt);
-      }
-    }
+    fetch(DEMO_ROOM)
+      .then((res) => res.blob())
+      .then((blob) => {
+        const file = new File([blob], "demo-room.png", { type: "image/png" });
+        setUploadedFile(file);
+      })
+      .catch(() => {});
   }, []);
-
-  // Cycle through creative loading stages to engage the user
-  useEffect(() => {
-    if (!loading) {
-      setLoadingStep(0);
-      return;
-    }
-    const interval = setInterval(() => {
-      setLoadingStep((prev) => (prev < 3 ? prev + 1 : prev));
-    }, 5500);
-    return () => clearInterval(interval);
-  }, [loading]);
-
-  // Countdown timer for automatic retry on model cold start (503 status code)
-  useEffect(() => {
-    if (countdown <= 0) return;
-    const timer = setInterval(() => {
-      setCountdown((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          // Automated retry!
-          generateImage();
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-    return () => clearInterval(timer);
-  }, [countdown]);
 
   const handleFileChange = (file: File | null) => {
     if (!file) return;
-    const imageUrl = URL.createObjectURL(file);
-    setUploadedImage(imageUrl);
+    const url = URL.createObjectURL(file);
+    setUploadedImage(url);
     setUploadedFile(file);
+    setGeneratedImage("");
     setError("");
   };
 
-  const handleDragOver = (e: React.DragEvent) => {
-    e.preventDefault();
-    setIsDragging(true);
+  const handleColorSelect = (color: { name: string; hex: string }) => {
+    setSelectedColor(color.name);
+    setSelectedColorHex(color.hex);
+    setCustomColor(color.hex);
   };
 
-  const handleDragLeave = () => {
-    setIsDragging(false);
+  const handleCustomColorChange = (hex: string) => {
+    setCustomColor(hex);
+    setSelectedColorHex(hex);
+    setSelectedColor("Custom Shade (" + hex.toUpperCase() + ")");
   };
 
-  const handleDrop = (e: React.DragEvent) => {
-    e.preventDefault();
-    setIsDragging(false);
-    const file = e.dataTransfer.files?.[0];
-    if (file && file.type.startsWith("image/")) {
-      handleFileChange(file);
-    } else {
-      setError("Please drop a valid image file.");
-    }
-  };
-
-  const resetUploader = () => {
-    setUploadedImage("");
-    setUploadedFile(null);
-    setImage("");
-    setError("");
-    setCountdown(0);
-  };
-
-  const generateImage = async () => {
-    if (!prompt) {
-      setError("Please specify your curtain prompt.");
-      return;
-    }
-
+  const handleInpaintWithAI = async () => {
     setLoading(true);
     setError("");
-    setCountdown(0);
+    setGeneratedImage("");
 
-    const fileToUse = uploadedFile;
-
-    // Mode: Text-to-Image (Puter.js client-side)
-    if (!fileToUse) {
-      try {
-        console.log("No room image uploaded. Generating purely via Puter.js Text-to-Image...");
-        if (typeof window !== "undefined" && (window as any).puter) {
-          const puterObj = (window as any).puter;
-          // Apply enhanced styling descriptors for photorealism
-          const finalPrompt = `${prompt}. Professional masterwork interior design showcase, architectural photography, realistic fabric textures, cozy elegant lighting, photorealistic.`;
-          
-          const imageElement = await puterObj.ai.txt2img(finalPrompt, { model: "gpt-image-2" });
-          if (imageElement && imageElement.src) {
-            setImage(imageElement.src);
-          } else {
-            throw new Error("Puter AI engine did not return a valid image.");
-          }
-        } else {
-          throw new Error("Puter AI library is loading. Please try again in a second.");
-        }
-      } catch (err: any) {
-        console.warn("Puter Text-to-Image generation failed:", err);
-        setError(err.message || "Failed to generate AI concept. Please try again.");
-      } finally {
-        setLoading(false);
-      }
-      return;
-    }
-
-    // Mode: Image-to-Image (Server-side overlay pipeline)
     try {
       const formData = new FormData();
-      formData.append("image", fileToUse);
-      formData.append("prompt", prompt);
+      if (uploadedFile) {
+        formData.append("image", uploadedFile);
+      }
+      formData.append("curtainType", curtainType);
+      formData.append("colorName", selectedColor);
+      formData.append("colorHex", selectedColorHex);
+      formData.append("windowBox", JSON.stringify(windowBox));
+      formData.append(
+        "prompt",
+        `${curtainType} in ${selectedColor} (${selectedColorHex})${
+          customText ? `, ${customText}` : ""
+        }`
+      );
 
       const response = await fetch("/api/img2img", {
         method: "POST",
@@ -156,363 +126,311 @@ export default function VisualizerPage() {
       });
 
       if (!response.ok) {
-        const errorJson = await response.json().catch(() => ({}));
-        
-        // Check for specific warming-up (503) states
-        if (response.status === 503 && errorJson.loading) {
-          const waitTime = Math.ceil(errorJson.estimated_time || 20.0);
-          setCountdown(waitTime);
-          throw new Error(
-            errorJson.error || "The AI visualizer model is currently warming up."
-          );
-        }
-
-        // Try Puter fallback before throwing
-        if (typeof window !== "undefined" && (window as any).puter) {
-          console.warn("Backend server failed. Falling back to Puter client-side text-to-image...");
-          const puterObj = (window as any).puter;
-          const finalPrompt = `${prompt}. Professional masterwork interior design showcase, architectural photography, realistic fabric textures, cozy elegant lighting, photorealistic.`;
-          const imageElement = await puterObj.ai.txt2img(finalPrompt, { model: "gpt-image-2" });
-          if (imageElement && imageElement.src) {
-            setImage(imageElement.src);
-            setError("Note: Room-overlay visualization failed due to server capacity. Showing AI conceptual design matching your prompt.");
-            return;
-          }
-        }
-
-        throw new Error(
-          errorJson.error || "We encountered an issue during generation. Please try again."
-        );
+        const errJson = await response.json().catch(() => ({}));
+        throw new Error(errJson.error || "Failed to generate inpainting. Please try again.");
       }
 
       const blob = await response.blob();
       const imageUrl = URL.createObjectURL(blob);
-      setImage(imageUrl);
+      setGeneratedImage(imageUrl);
     } catch (err: any) {
-      console.warn("Image-to-image generation failed, trying Puter fallback:", err);
-      
-      // Attempt client-side Puter.js as a final fallback
-      if (typeof window !== "undefined" && (window as any).puter) {
-        try {
-          const puterObj = (window as any).puter;
-          const finalPrompt = `${prompt}. Professional masterwork interior design showcase, architectural photography, realistic fabric textures, cozy elegant lighting, photorealistic.`;
-          const imageElement = await puterObj.ai.txt2img(finalPrompt, { model: "gpt-image-2" });
-          if (imageElement && imageElement.src) {
-            setImage(imageElement.src);
-            setError("Note: Room-overlay visualization failed. Showing AI conceptual design matching your prompt.");
-            return;
-          }
-        } catch (puterErr: any) {
-          console.warn("Puter final fallback failed:", puterErr);
-        }
-      }
-      
-      setError(err.message || "Failed to connect to the AI service. Please try again.");
+      setError(err.message || "An unexpected error occurred during AI inpainting.");
     } finally {
       setLoading(false);
     }
   };
 
-  const loadingStages = [
-    "Uploading your room workspace...",
-    "Scanning windows & calculating lighting channels...",
-    "Styling drapery folds & matching textures...",
-    "Applying professional fabrics & cinematic ambient shadows..."
-  ];
-
-  const presets = [
-    "Luxury beige curtains",
-    "Modern blackout curtains",
-    "Minimal Scandinavian blinds",
-    "Elegant white sheer curtains",
-    "Premium wooden blinds"
-  ];
-
   return (
-    <main className="bg-black min-h-screen">
-      <Script src="https://js.puter.com/v2/" strategy="afterInteractive" />
+    <main className="bg-black min-h-screen text-neutral-100 selection:bg-amber-500/30">
       <Header />
-      <div className="min-h-screen bg-neutral-950 text-neutral-100 selection:bg-amber-500/30 pt-28 pb-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-      
-      {/* Background Decorative Ambient Glows */}
-      <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-amber-500/[0.03] blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] rounded-full bg-yellow-600/[0.03] blur-[160px] pointer-events-none" />
 
-      <div className="max-w-5xl mx-auto relative z-10">
+      <div className="pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         
-        {/* Luxury Elegant Header */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold uppercase tracking-wider mb-4 animate-pulse">
+        {/* Title Header */}
+        <div className="text-center max-w-3xl mx-auto mb-10">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5" />
-            Atelier AI Design Engine
+            Mask-Based Window Inpainting Studio
           </div>
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-amber-200 via-amber-400 to-amber-100 bg-clip-text text-transparent mb-4">
-            AI Room Curtain Visualizer
+          <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-amber-200 via-amber-400 to-amber-100 bg-clip-text text-transparent mb-3">
+            AI Window Inpainter
           </h1>
-          <p className="text-neutral-400 max-w-xl mx-auto text-base md:text-lg">
-            Upload a photo of your living room or window, choose a high-end style, and preview beautiful customized curtains or blinds instantly.
+          <p className="text-neutral-400 text-sm md:text-base">
+            Upload your room photo, select a curtain style and color. AI inpaints <strong>only the window area</strong> while preserving 100% of your walls, furniture, and surroundings.
           </p>
         </div>
 
-        {/* Layout Grid */}
-        <div className="grid lg:grid-cols-12 gap-8 items-start">
+        {/* Studio Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
-          {/* LEFT: Upload & Configurations (7 cols) */}
-          <div className="lg:col-span-7 space-y-6">
+          {/* LEFT: Controls Panel (5 cols) */}
+          <div className="lg:col-span-5 space-y-6">
             
-            {/* Interactive Upload Card */}
-            <div className="bg-neutral-900/60 backdrop-blur-xl border border-neutral-800/80 rounded-3xl p-6 shadow-2xl relative overflow-hidden">
-              <h2 className="text-lg font-bold text-neutral-200 mb-4 flex items-center gap-2">
-                <span className="w-1.5 h-6 rounded-full bg-amber-500" />
-                1. Upload Your Room Canvas (Optional)
-              </h2>
-
-              {!uploadedImage ? (
-                <div
-                  onDragOver={handleDragOver}
-                  onDragLeave={handleDragLeave}
-                  onDrop={handleDrop}
-                  onClick={() => fileInputRef.current?.click()}
-                  className={`border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer transition-all duration-300 flex flex-col items-center justify-center min-h-[220px] ${
-                    isDragging 
-                      ? "border-amber-500/60 bg-amber-500/[0.02]" 
-                      : "border-neutral-800 hover:border-neutral-700 bg-neutral-950/40 hover:bg-neutral-950/60"
-                  }`}
-                >
-                  <input
-                    type="file"
-                    ref={fileInputRef}
-                    onChange={(e) => handleFileChange(e.target.files?.[0] || null)}
-                    accept="image/*"
-                    className="hidden"
-                  />
-                  <div className="w-14 h-14 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110">
-                    <UploadCloud className="w-7 h-7 text-amber-500/80" />
-                  </div>
-                  <p className="font-semibold text-neutral-300 mb-1">
-                    Drag and drop your room photo
-                  </p>
-                  <p className="text-xs text-neutral-500 max-w-xs">
-                    Supports JPG, PNG or WEBP. Upload a photo to style curtains in your own room, or skip to generate a design from scratch.
-                  </p>
-                  <button type="button" className="mt-4 px-4 py-2 bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-semibold rounded-lg transition-all">
-                    Browse Files
+            {/* 1. Upload Room Photo */}
+            <div className="bg-neutral-900/80 border border-neutral-800 rounded-3xl p-5 shadow-xl backdrop-blur-xl">
+              <div className="flex items-center justify-between mb-3">
+                <label className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-amber-500" />
+                  1. Room Photo
+                </label>
+                {uploadedImage !== DEMO_ROOM && (
+                  <button
+                    onClick={() => {
+                      setUploadedImage(DEMO_ROOM);
+                      fetch(DEMO_ROOM)
+                        .then((r) => r.blob())
+                        .then((b) => setUploadedFile(new File([b], "demo-room.png", { type: "image/png" })));
+                    }}
+                    className="text-xs text-neutral-400 hover:text-amber-400 transition-colors"
+                  >
+                    Reset to Demo Room
                   </button>
-                </div>
-              ) : (
-                <div className="relative rounded-2xl overflow-hidden border border-neutral-800 bg-neutral-950/60 group">
-                  <img
-                    src={uploadedImage}
-                    alt="Source Workspace"
-                    className="w-full h-auto max-h-[360px] object-contain mx-auto"
-                  />
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                    <button
-                      onClick={resetUploader}
-                      className="px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-red-900/20 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300"
-                    >
-                      <X className="w-4 h-4" /> Remove Image
-                    </button>
-                  </div>
-                </div>
-              )}
+                )}
+              </div>
+
+              <div className="flex gap-2.5">
+                <button
+                  onClick={() => fileInputRef.current?.click()}
+                  className="flex-1 bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-neutral-200 text-xs font-semibold py-3 px-4 rounded-2xl transition-all duration-200 flex items-center justify-center gap-2 shadow-sm"
+                >
+                  <UploadCloud className="w-4 h-4 text-amber-400" />
+                  {uploadedImage === DEMO_ROOM ? "Upload Your Room Photo" : "Change Room Photo"}
+                </button>
+                <input
+                  type="file"
+                  ref={fileInputRef}
+                  onChange={(e) => handleFileChange(e.target.files?.[0] || null)}
+                  accept="image/*"
+                  className="hidden"
+                />
+              </div>
             </div>
 
-            {/* AI Designer Style Card */}
-            <div className="bg-neutral-900/60 backdrop-blur-xl border border-neutral-800/80 rounded-3xl p-6 shadow-2xl">
-              <h2 className="text-lg font-bold text-neutral-200 mb-4 flex items-center gap-2">
-                <span className="w-1.5 h-6 rounded-full bg-amber-500" />
-                2. Design Prompt & Presets
-              </h2>
-
-              <label className="block text-xs font-bold text-neutral-400 uppercase tracking-wider mb-2">
-                Curtain / Blind Specifications
+            {/* 2. Select Curtain Type */}
+            <div className="bg-neutral-900/80 border border-neutral-800 rounded-3xl p-5 shadow-xl backdrop-blur-xl">
+              <label className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-2 mb-3">
+                <span className="w-2 h-2 rounded-full bg-amber-500" />
+                2. Choose Curtain / Blind Type
               </label>
-              <textarea
-                value={prompt}
-                onChange={(e) => {
-                  setPrompt(e.target.value);
-                  setError("");
-                }}
-                placeholder="Describe your perfect style. Example: Luxury modern gold satin curtains hanging elegantly from the ceiling, realistic lighting..."
-                className="w-full bg-neutral-950 border border-neutral-800 hover:border-neutral-700 focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/50 rounded-2xl p-4 text-sm text-neutral-200 placeholder-neutral-600 transition-all duration-300 resize-none h-32 focus:outline-none"
-              />
 
-              <div className="mt-4">
-                <span className="block text-xs font-bold text-neutral-400 uppercase tracking-wider mb-3">
-                  Quick Fabric Presets:
+              <div className="grid grid-cols-2 gap-2 mb-3">
+                {CURTAIN_TYPES.map((type) => {
+                  const isSelected = curtainType === type;
+                  return (
+                    <button
+                      key={type}
+                      type="button"
+                      onClick={() => setCurtainType(type)}
+                      className={`text-left p-2.5 rounded-xl border text-xs font-medium transition-all duration-200 flex items-center justify-between ${
+                        isSelected
+                          ? "bg-amber-500/10 border-amber-500 text-amber-300 shadow-sm"
+                          : "bg-neutral-950/70 border-neutral-800 text-neutral-300 hover:bg-neutral-800/60"
+                      }`}
+                    >
+                      <span>{type}</span>
+                      {isSelected && <Check className="w-3 h-3 text-amber-400 shrink-0" />}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Extra specifications */}
+              <input
+                type="text"
+                value={customText}
+                onChange={(e) => setCustomText(e.target.value)}
+                placeholder="Optional notes (e.g. floor-to-ceiling, sheer backing, golden eyelets)..."
+                className="w-full bg-neutral-950 border border-neutral-800 rounded-xl px-3.5 py-2.5 text-xs text-neutral-200 placeholder-neutral-600 focus:outline-none focus:border-amber-500/50"
+              />
+            </div>
+
+            {/* 3. Choose Color Palette */}
+            <div className="bg-neutral-900/80 border border-neutral-800 rounded-3xl p-5 shadow-xl backdrop-blur-xl">
+              <div className="flex items-center justify-between mb-3">
+                <label className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-2">
+                  <Palette className="w-3.5 h-3.5 text-amber-400" />
+                  3. Select Curtain Color
+                </label>
+                <span className="text-[11px] font-semibold text-neutral-300 bg-neutral-950 px-2 py-0.5 rounded-md border border-neutral-800">
+                  {selectedColor}
                 </span>
-                <div className="flex gap-2.5 flex-wrap">
-                  {presets.map((preset) => {
-                    const isActive = prompt === preset;
-                    return (
-                      <button
-                        key={preset}
-                        onClick={() => {
-                          setPrompt(preset);
-                          setError("");
-                        }}
-                        className={`px-3.5 py-2 rounded-xl text-xs font-medium border transition-all duration-300 ${
-                          isActive
-                            ? "bg-amber-500/10 border-amber-500/40 text-amber-400 shadow-md shadow-amber-500/[0.05]"
-                            : "bg-neutral-950 hover:bg-neutral-800 border-neutral-800/80 text-neutral-400 hover:text-neutral-200"
-                        }`}
-                      >
-                        {preset}
-                      </button>
-                    );
-                  })}
+              </div>
+
+              <div className="grid grid-cols-6 gap-2 mb-3">
+                {COLOR_PALETTE.map((color) => {
+                  const isSelected = selectedColorHex.toLowerCase() === color.hex.toLowerCase();
+                  return (
+                    <button
+                      key={color.name}
+                      type="button"
+                      onClick={() => handleColorSelect(color)}
+                      title={color.name}
+                      className={`h-9 rounded-xl border transition-all duration-200 relative flex items-center justify-center ${
+                        isSelected
+                          ? "scale-110 border-white shadow-[0_0_12px_rgba(245,158,11,0.5)] z-10"
+                          : "border-neutral-700 hover:scale-105 opacity-85 hover:opacity-100"
+                      }`}
+                      style={{ backgroundColor: color.hex }}
+                    >
+                      {isSelected && (
+                        <Check className={`w-3.5 h-3.5 ${
+                          color.hex === "#F5F5F0" || color.hex === "#FFFDF6" ? "text-black" : "text-white"
+                        }`} />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Custom Color Selector */}
+              <div className="pt-2 border-t border-neutral-800/80 flex items-center justify-between">
+                <span className="text-xs text-neutral-400">Custom Color Picker:</span>
+                <div className="flex items-center gap-2">
+                  <label className="w-7 h-7 rounded-lg border border-neutral-700 cursor-pointer overflow-hidden relative block shadow-sm">
+                    <div className="w-full h-full" style={{ backgroundColor: customColor }} />
+                    <input
+                      type="color"
+                      value={customColor}
+                      onChange={(e) => handleCustomColorChange(e.target.value)}
+                      className="sr-only"
+                    />
+                  </label>
+                  <span className="text-xs font-mono text-amber-400 font-semibold">
+                    {customColor.toUpperCase()}
+                  </span>
                 </div>
               </div>
             </div>
 
-            {/* Dynamic Interactive Warnings & Progress Alerts */}
+            {/* Error Message */}
             {error && (
-              <div className="bg-red-500/10 border border-red-500/20 rounded-2xl p-4 flex gap-3.5 items-start">
-                <AlertTriangle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
-                <div className="space-y-1.5">
-                  <h4 className="text-sm font-bold text-red-400">Visualization Blocked</h4>
-                  <p className="text-xs text-neutral-400 leading-relaxed">{error}</p>
-                  
-                  {countdown > 0 && (
-                    <div className="mt-2 flex items-center gap-2">
-                      <div className="px-2 py-0.5 bg-amber-500/20 border border-amber-500/30 text-amber-300 text-[10px] font-bold rounded uppercase tracking-wider animate-pulse">
-                        Model Cold-Start
-                      </div>
-                      <span className="text-xs text-amber-400 font-semibold">
-                        Auto-retrying in <span className="underline font-extrabold">{countdown}s</span>...
-                      </span>
-                    </div>
-                  )}
-                </div>
+              <div className="bg-red-500/10 border border-red-500/20 text-red-400 text-xs p-3.5 rounded-2xl">
+                {error}
               </div>
             )}
 
-            {/* Main CTA Design Action Button */}
+            {/* Generate Action Button */}
             <button
-              onClick={generateImage}
-              disabled={loading || !prompt}
-              className="w-full bg-gradient-to-r from-amber-500 to-amber-700 hover:from-amber-600 hover:to-amber-800 text-neutral-950 font-bold py-4 px-8 rounded-2xl shadow-xl shadow-amber-500/5 hover:shadow-amber-500/15 disabled:opacity-30 active:scale-[0.99] transition-all duration-300 flex items-center justify-center gap-2 group cursor-pointer"
+              onClick={handleInpaintWithAI}
+              disabled={loading}
+              className="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-neutral-950 font-bold py-4 px-6 rounded-2xl shadow-xl shadow-amber-500/10 hover:shadow-amber-500/20 disabled:opacity-50 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 text-sm cursor-pointer"
             >
               {loading ? (
                 <>
-                  <RefreshCw className="w-5 h-5 animate-spin" />
-                  Generating Custom Atelier Art...
+                  <RefreshCw className="w-4 h-4 animate-spin" />
+                  Inpainting Curtains onto Window...
                 </>
               ) : (
                 <>
-                  <Sparkles className="w-5 h-5 text-neutral-950 transition-transform duration-300 group-hover:rotate-12" />
-                  Generate Custom Design
+                  <Sparkles className="w-4 h-4" />
+                  Inpaint Curtains onto Window
                 </>
               )}
             </button>
 
           </div>
 
-          {/* RIGHT: Visualizer Rendering & Inspiration Showcase (5 cols) */}
-          <div className="lg:col-span-5 space-y-6">
+          {/* RIGHT: Inpainting Stage & Output (7 cols) */}
+          <div className="lg:col-span-7 space-y-4">
             
-            {/* Loading/Render Card Container */}
-            <div className="bg-neutral-900/60 backdrop-blur-xl border border-neutral-800/80 rounded-3xl p-6 shadow-2xl min-h-[400px] flex flex-col justify-between relative overflow-hidden">
-              
-              <h2 className="text-lg font-bold text-neutral-200 flex items-center gap-2">
-                <span className="w-1.5 h-6 rounded-full bg-amber-500" />
-                3. AI Inspiration Preview
-              </h2>
-
-              {/* Central Dynamic Render Area */}
-              <div className="my-6 flex-1 flex flex-col items-center justify-center relative min-h-[280px]">
-                
-                {loading ? (
-                  // Elegant Step-by-Step Loader
-                  <div className="text-center p-6 space-y-6 max-w-sm w-full">
-                    
-                    {/* Glowing circular loader */}
-                    <div className="relative w-20 h-20 mx-auto">
-                      <div className="absolute inset-0 rounded-full border-4 border-neutral-800" />
-                      <div className="absolute inset-0 rounded-full border-4 border-amber-500 border-t-transparent animate-spin" />
-                      <div className="absolute inset-2 rounded-full bg-neutral-950 flex items-center justify-center">
-                        <Sparkles className="w-6 h-6 text-amber-500/80 animate-pulse" />
-                      </div>
-                    </div>
-
-                    <div className="space-y-2">
-                      <h4 className="text-sm font-bold text-neutral-200">
-                        Atelier Designing Room...
-                      </h4>
-                      <p className="text-xs text-neutral-400 font-medium transition-all duration-300 animate-pulse min-h-[2rem] leading-relaxed">
-                        {loadingStages[loadingStep]}
-                      </p>
-                    </div>
-
-                    {/* Progress indicators dots */}
-                    <div className="flex justify-center gap-1.5">
-                      {loadingStages.map((_, i) => (
-                        <div
-                          key={i}
-                          className={`h-1.5 rounded-full transition-all duration-500 ${
-                            i === loadingStep 
-                              ? "w-6 bg-amber-500" 
-                              : i < loadingStep 
-                                ? "w-1.5 bg-amber-500/40" 
-                                : "w-1.5 bg-neutral-800"
-                          }`}
-                        />
-                      ))}
-                    </div>
-
-                  </div>
-                ) : image ? (
-                  // Polished Result Display inside Luxury Frame
-                  <div className="space-y-4 w-full animate-fade-in">
-                    <div className="relative group overflow-hidden rounded-2xl border border-amber-500/20 shadow-2xl">
-                      
-                      {/* Luxury gold highlight border glow */}
-                      <div className="absolute inset-0 border border-amber-500/20 rounded-2xl pointer-events-none z-10" />
-                      
-                      <img
-                        src={image}
-                        alt="AI Generated Atelier Inspiration"
-                        className="w-full h-auto rounded-2xl object-cover"
-                      />
-                    </div>
-                    
-                    <a
-                      href={image}
-                      download="classic-delight-atelier.png"
-                      className="w-full py-3 bg-neutral-800 hover:bg-neutral-700 text-neutral-200 font-semibold rounded-xl text-xs flex items-center justify-center gap-2 border border-neutral-700/60 shadow-lg shadow-neutral-950/20 active:scale-[0.98] transition-all duration-200"
-                    >
-                      <Download className="w-4 h-4 text-amber-500" />
-                      Download High-Res Inspiration
-                    </a>
-                  </div>
-                ) : (
-                  // Beautiful placeholder state
-                  <div className="text-center p-8 space-y-4">
-                    <div className="w-16 h-16 rounded-full bg-neutral-950 border border-neutral-800/80 flex items-center justify-center mx-auto text-neutral-600">
-                      <ImageIcon className="w-8 h-8 text-neutral-700" />
-                    </div>
-                    <div className="space-y-1">
-                      <h4 className="text-sm font-semibold text-neutral-400">
-                        Design Canvas Empty
-                      </h4>
-                      <p className="text-xs text-neutral-500 max-w-[200px] mx-auto leading-relaxed">
-                        Configure your room canvas and prompt above to project custom designs.
-                      </p>
-                    </div>
-                  </div>
+            {/* Top Toolbar */}
+            <div className="flex items-center justify-between bg-neutral-900/80 border border-neutral-800 p-3.5 rounded-2xl backdrop-blur-xl">
+              <div className="flex items-center gap-2">
+                {generatedImage && (
+                  <button
+                    onClick={() => setIsComparingOriginal(!isComparingOriginal)}
+                    className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all border ${
+                      isComparingOriginal
+                        ? "bg-amber-500 text-neutral-950 border-amber-500 font-bold"
+                        : "bg-neutral-950 text-neutral-300 border-neutral-800 hover:border-neutral-700"
+                    }`}
+                  >
+                    <Eye className="w-3.5 h-3.5" />
+                    {isComparingOriginal ? "Showing Original Room" : "Compare Before / After"}
+                  </button>
                 )}
-
+                <span className="text-xs text-neutral-400 font-medium hidden sm:inline">
+                  {generatedImage ? "✨ Window Inpainted with AI" : "🎯 Target Window Region"}
+                </span>
               </div>
 
-              {/* Footnote branding */}
-              <div className="pt-4 border-t border-neutral-800/60 text-center">
-                <p className="text-[10px] text-neutral-500 leading-normal flex items-center justify-center gap-1">
-                  <HelpCircle className="w-3.5 h-3.5" />
-                  Premium visual rendering powered by Classic Delight Design Labs.
-                </p>
-              </div>
+              {generatedImage && (
+                <a
+                  href={generatedImage}
+                  download={`classic-delight-${curtainType.toLowerCase().replace(/\s+/g, "-")}.png`}
+                  className="px-3.5 py-1.5 bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-semibold rounded-xl flex items-center gap-1.5 transition-all border border-neutral-700 shadow-sm"
+                >
+                  <Download className="w-3.5 h-3.5 text-amber-400" /> Download HD
+                </a>
+              )}
+            </div>
 
+            {/* Interactive Canvas / Image Display */}
+            <div
+              ref={imageContainerRef}
+              className="relative w-full aspect-video rounded-3xl overflow-hidden bg-neutral-950 border border-neutral-800/90 shadow-2xl"
+            >
+              {/* Display Image (Generated Result or Original Room) */}
+              <img
+                src={
+                  generatedImage && !isComparingOriginal
+                    ? generatedImage
+                    : uploadedImage
+                }
+                alt="Room Canvas"
+                className="w-full h-full object-cover"
+              />
+
+              {/* Window Target Box Guide (Shown when not generated or when positioning) */}
+              {!generatedImage && (
+                <div
+                  style={{
+                    position: "absolute",
+                    left: `${windowBox.x * 100}%`,
+                    top: `${windowBox.y * 100}%`,
+                    width: `${windowBox.width * 100}%`,
+                    height: `${windowBox.height * 100}%`,
+                  }}
+                  className="border-2 border-dashed border-amber-400 bg-amber-500/15 rounded-xl pointer-events-none transition-all flex flex-col items-center justify-between p-2 shadow-[0_0_20px_rgba(245,158,11,0.3)] animate-pulse"
+                >
+                  <span className="bg-amber-500 text-neutral-950 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full tracking-wider shadow">
+                    Window Inpainting Target
+                  </span>
+                  <span className="text-[10px] text-amber-200 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-md font-medium">
+                    {curtainType} · {selectedColor}
+                  </span>
+                </div>
+              )}
+
+              {/* Loading Spinner Overlay */}
+              {loading && (
+                <div className="absolute inset-0 flex items-center justify-center bg-black/70 backdrop-blur-sm z-30">
+                  <div className="flex flex-col items-center gap-3 bg-neutral-900/90 p-6 rounded-2xl border border-neutral-800 shadow-2xl text-center">
+                    <RefreshCw className="w-8 h-8 text-amber-400 animate-spin" />
+                    <div>
+                      <h4 className="text-sm font-bold text-neutral-200">
+                        Inpainting {curtainType}...
+                      </h4>
+                      <p className="text-xs text-neutral-400 mt-1">
+                        Preserving walls & furniture, styling window only...
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Status Floating Pill */}
+              <div className="absolute bottom-3 left-3 bg-black/70 backdrop-blur-md border border-white/10 px-3 py-1 rounded-xl text-[11px] font-semibold text-neutral-200 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-amber-400" />
+                {generatedImage ? "Transformation Complete (100% Surroundings Preserved)" : "Ready to Inpaint"}
+              </div>
+            </div>
+
+            {/* Explanation Note */}
+            <div className="bg-neutral-900/50 border border-neutral-800/80 rounded-2xl p-4 text-xs text-neutral-400 flex items-center justify-between">
+              <span>
+                🔒 <strong>Approach A Active:</strong> The AI inpainting pipeline modifies only the window region. All room furnishings, walls, and lighting remain 100% untouched.
+              </span>
             </div>
 
           </div>
@@ -520,9 +438,9 @@ export default function VisualizerPage() {
         </div>
 
       </div>
-    </div>
-    <Footer />
-    <FloatingCTA />
-  </main>
+
+      <Footer />
+      <FloatingCTA />
+    </main>
   );
-}
+}

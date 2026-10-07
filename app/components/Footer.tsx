@@ -315,12 +315,20 @@ export default function Footer() {
                   Phone
                 </p>
 
-                <a
-                  href={`tel:${siteConfig.phoneRaw}`}
-                  className="hover:text-[#f26522] transition duration-300"
-                >
-                  {siteConfig.phone}
-                </a>
+                <div className="flex flex-col gap-1.5">
+                  <a
+                    href={`tel:${siteConfig.phoneRaw}`}
+                    className="hover:text-[#f26522] transition duration-300"
+                  >
+                    {siteConfig.phone}
+                  </a>
+                  <a
+                    href={`tel:${siteConfig.phone2Raw}`}
+                    className="hover:text-[#f26522] transition duration-300"
+                  >
+                    {siteConfig.phone2}
+                  </a>
+                </div>
               </div>
 
               <div>

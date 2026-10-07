@@ -28,7 +28,7 @@ export default function RootLayout({
         "url": "https://www.classicdelight.in",
         "logo": "https://www.classicdelight.in/logo.png",
         "image": "https://www.classicdelight.in/images/hero.png",
-        "telephone": "+919940699797",
+        "telephone": ["+919940699797", "+918248127348"],
         "email": "hello@classicdelight.in",
         "priceRange": "₹₹",
         "currenciesAccepted": "INR",

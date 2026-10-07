@@ -56,13 +56,22 @@ export default function Header() {
               🎉 30% Off Today's Callers · Free Installation Across Chennai
             </p>
             {/* Phone numbers — always visible */}
-            <a
-              href={`tel:${siteConfig.phoneRaw}`}
-              className="text-xs font-semibold tracking-wide flex items-center gap-1.5 hover:underline ml-auto sm:ml-0"
-            >
-              <Phone className="w-3 h-3" />
-              {siteConfig.phone}
-            </a>
+            <div className="text-xs font-semibold tracking-wide flex items-center gap-1.5 ml-auto sm:ml-0">
+              <Phone className="w-3 h-3 shrink-0" />
+              <a
+                href={`tel:${siteConfig.phoneRaw}`}
+                className="hover:underline"
+              >
+                {siteConfig.phone}
+              </a>
+              <span className="opacity-70">/</span>
+              <a
+                href={`tel:${siteConfig.phone2Raw}`}
+                className="hover:underline"
+              >
+                {siteConfig.phone2}
+              </a>
+            </div>
           </div>
         </div>
 
@@ -230,13 +239,20 @@ export default function Header() {
               </nav>
 
               {/* Drawer Footer CTAs */}
-              <div className="px-4 py-5 border-t border-gray-100 flex flex-col gap-3">
+              <div className="px-4 py-5 border-t border-gray-100 flex flex-col gap-2.5">
                 <a
                   href={`tel:${siteConfig.phoneRaw}`}
                   className="flex items-center justify-center gap-2 w-full py-3 rounded-full border-2 border-[#f26522] text-[#f26522] font-semibold text-sm hover:bg-[#f26522]/5 transition"
                 >
                   <Phone className="w-4 h-4" />
                   Call: {siteConfig.phone}
+                </a>
+                <a
+                  href={`tel:${siteConfig.phone2Raw}`}
+                  className="flex items-center justify-center gap-2 w-full py-3 rounded-full border-2 border-[#f26522] text-[#f26522] font-semibold text-sm hover:bg-[#f26522]/5 transition"
+                >
+                  <Phone className="w-4 h-4" />
+                  Call: {siteConfig.phone2}
                 </a>
                 <a
                   href={`https://wa.me/${siteConfig.whatsapp}`}

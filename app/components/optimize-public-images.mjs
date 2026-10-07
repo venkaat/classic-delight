@@ -9,7 +9,7 @@ import path from 'path';
  * Usage: node scripts/optimize-public-images.mjs
  */
 
-const IMAGES_DIR = './public/images';
+const IMAGES_DIR = './public/images/ripple-curtain';
 const TARGET_QUALITY = 80; // Balanced setting for size vs quality
 
 async function processDirectory(dir) {
