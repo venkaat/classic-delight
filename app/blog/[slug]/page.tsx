@@ -30,6 +30,24 @@ export async function generateMetadata({ params }: PageProps) {
     alternates: {
       canonical: `/blog/${post.slug}`,
     },
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      type: "article",
+      publishedTime: post.date,
+      images: [
+        {
+          url: post.coverImage || "/images/curtains.png",
+          alt: post.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: [post.coverImage || "/images/curtains.png"],
+    },
   };
 }
 
@@ -87,7 +105,7 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
 
         {/* Post Content */}
         <div 
-          className="text-white/80 text-base md:text-lg leading-relaxed space-y-6 [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-white [&>h2]:mt-10 [&>h2]:mb-4 [&>h2]:border-b [&>h2]:border-white/10 [&>h2]:pb-2 [&>h3]:text-xl [&>h3]:font-bold [&>h3]:text-white [&>h3]:mt-8 [&>h3]:mb-3 [&>p]:mb-4 [&>p]:text-white/80 [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-6 [&>ul]:space-y-2 [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-6 [&>ol]:space-y-2 [&>li]:mb-1 [&>blockquote]:border-l-4 [&>blockquote]:border-[#f26522] [&>blockquote]:pl-5 [&>blockquote]:italic [&>blockquote]:text-white/70 [&>figure]:my-8 [&>figure>img]:w-full [&>figure>img]:rounded-2xl [&>figure>img]:border [&>figure>img]:border-white/10 [&>figure>figcaption]:text-xs [&>figure>figcaption]:text-white/40 [&>figure>figcaption]:mt-2 [&>figure>figcaption]:text-center [&_img]:rounded-2xl [&_img]:max-w-full [&_a]:text-[#f26522] [&_a]:underline [&_strong]:text-white [&_strong]:font-semibold" 
+          className="text-white/80 text-base md:text-lg leading-relaxed space-y-6 [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-white [&>h2]:mt-10 [&>h2]:mb-4 [&>h2]:border-b [&>h2]:border-white/10 [&>h2]:pb-2 [&>h3]:text-xl [&>h3]:font-bold [&>h3]:text-white [&>h3]:mt-8 [&>h3]:mb-3 [&>p]:mb-4 [&>p]:text-white/80 [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-6 [&>ul]:space-y-2 [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-6 [&>ol]:space-y-2 [&>li]:mb-1 [&>blockquote]:border-l-4 [&>blockquote]:border-[#f26522] [&>blockquote]:pl-5 [&>blockquote]:italic [&>blockquote]:text-white/70 [&>figure]:my-8 [&>figure>img]:w-auto [&>figure>img]:max-w-full [&>figure>img]:max-h-[580px] [&>figure>img]:mx-auto [&>figure>img]:rounded-2xl [&>figure>img]:border [&>figure>img]:border-white/10 [&>figure>figcaption]:text-xs [&>figure>figcaption]:text-white/40 [&>figure>figcaption]:mt-2.5 [&>figure>figcaption]:text-center [&_img]:rounded-2xl [&_img]:max-w-full [&_a]:text-[#f26522] [&_a]:underline [&_strong]:text-white [&_strong]:font-semibold" 
           dangerouslySetInnerHTML={{ __html: post.content }} 
         />
       </article>
