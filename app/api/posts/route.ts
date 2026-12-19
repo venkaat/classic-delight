@@ -1,71 +1,92 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
-import { getPosts, savePosts, BlogPost } from "@/lib/blog";
-
-const ADMIN_PASSCODE = "delight2026"; // Passcode to prevent unauthorized spam posts
+import { isAdminAuthenticated } from "@/lib/auth";
+import {
+  BlogPost,
+  generateSlug,
+  getPosts,
+  getSortedPosts,
+  sanitizePostHtml,
+  savePosts,
+} from "@/lib/blog";
+import { isValidImageSrc } from "@/lib/gallery";
 
 export async function GET() {
   try {
-    const posts = getPosts();
-    // Sort by date descending
-    const sorted = [...posts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-    return NextResponse.json(sorted);
-  } catch (e) {
+    return NextResponse.json(getSortedPosts());
+  } catch {
     return NextResponse.json({ error: "Failed to load posts" }, { status: 500 });
   }
 }
 
 export async function POST(request: Request) {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json(
+      { error: "Unauthorized. Please sign in to publish posts." },
+      { status: 401 }
+    );
+  }
+
   try {
     const body = await request.json();
-    const { title, excerpt, content, coverImage, category, passcode } = body;
+    const title = typeof body?.title === "string" ? body.title.trim() : "";
+    const excerpt = typeof body?.excerpt === "string" ? body.excerpt.trim() : "";
+    const rawContent = typeof body?.content === "string" ? body.content.trim() : "";
+    const category = typeof body?.category === "string" ? body.category.trim() : "";
+    const coverImageRaw =
+      typeof body?.coverImage === "string" ? body.coverImage.trim() : "";
+    const rawSlug = typeof body?.slug === "string" ? body.slug.trim() : "";
+    const rawDate = typeof body?.date === "string" ? body.date.trim() : "";
 
-    // Validation
-    if (!title || !excerpt || !content || !category) {
+    if (!title || !excerpt || !rawContent || !category) {
       return NextResponse.json(
-        { error: "Missing required fields: title, excerpt, content, or category" },
+        { error: "Missing required fields: title, excerpt, content, or category." },
         { status: 400 }
       );
     }
 
-    if (passcode !== ADMIN_PASSCODE) {
+    const coverImage =
+      coverImageRaw && isValidImageSrc(coverImageRaw)
+        ? coverImageRaw
+        : "/images/curtains.png";
+
+    const slug = generateSlug(rawSlug || title);
+    if (!slug) {
       return NextResponse.json(
-        { error: "Invalid admin passcode. Access denied." },
-        { status: 401 }
+        { error: "Could not generate a valid URL slug from the title." },
+        { status: 400 }
       );
     }
-
-    // Auto-generate slug
-    const slug = title
-      .toLowerCase()
-      .trim()
-      .replace(/[^a-z0-9\s-]/g, "") // remove special chars
-      .replace(/[\s_]+/g, "-") // replace spaces with hyphens
-      .replace(/-+/g, "-") // replace multiple hyphens
-      .replace(/^-+|-+$/g, ""); // trim hyphens
 
     const posts = getPosts();
-
-    // Check duplicate slug
     if (posts.some((p) => p.slug === slug)) {
       return NextResponse.json(
-        { error: "A post with this title/slug already exists. Please choose a different title." },
+        { error: "A post with this slug already exists. Please choose a different title or slug." },
         { status: 400 }
       );
     }
+
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(rawDate)
+      ? rawDate
+      : new Date().toISOString().split("T")[0];
 
     const newPost: BlogPost = {
       id: Date.now().toString(),
-      title,
+      title: title.slice(0, 180),
       slug,
-      excerpt,
-      content,
-      coverImage: coverImage || "/images/curtains.png",
-      date: new Date().toISOString().split("T")[0],
-      category,
+      excerpt: excerpt.slice(0, 400),
+      content: sanitizePostHtml(rawContent),
+      coverImage,
+      date,
+      category: category.slice(0, 60),
     };
 
     posts.push(newPost);
     savePosts(posts);
+
+    revalidatePath("/blog");
+    revalidatePath(`/blog/${newPost.slug}`);
+    revalidatePath("/sitemap.xml");
 
     return NextResponse.json({ success: true, post: newPost });
   } catch (e) {

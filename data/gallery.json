@@ -1,0 +1,835 @@
+[
+  {
+    "id": "legacy-001",
+    "src": "/images/gallery/Curtains-001.jpeg",
+    "category": "Curtains",
+    "alt": "Luxury sheer curtains for modern balcony sliding door interiors in Chennai",
+    "createdAt": "2026-06-01T00:00:00.000Z"
+  },
+  {
+    "id": "legacy-002",
+    "src": "/images/gallery/Curtains-002.jpg",
+    "category": "Curtains",
+    "alt": "Premium blackout curtains for elegant living room interiors",
+    "createdAt": "2026-05-31T23:59:00.000Z"
+  },
+  {
+    "id": "legacy-003",
+    "src": "/images/gallery/Curtains-004.jpg",
+    "category": "Curtains",
+    "alt": "Custom window curtains for luxury apartment interiors in Chennai",
+    "createdAt": "2026-05-31T23:58:00.000Z"
+  },
+  {
+    "id": "legacy-004",
+    "src": "/images/gallery/Curtains-005.jpg",
+    "category": "Curtains",
+    "alt": "Soft white sheer curtains for bright modern home interiors",
+    "createdAt": "2026-05-31T23:57:00.000Z"
+  },
+  {
+    "id": "legacy-005",
+    "src": "/images/gallery/Curtains-007.jpg",
+    "category": "Curtains",
+    "alt": "Elegant beige curtains with sheer layer for contemporary homes",
+    "createdAt": "2026-05-31T23:56:00.000Z"
+  },
+  {
+    "id": "legacy-006",
+    "src": "/images/gallery/Curtains-008.jpg",
+    "category": "Curtains",
+    "alt": "Modern bedroom blackout curtains with premium fabric finish",
+    "createdAt": "2026-05-31T23:55:00.000Z"
+  },
+  {
+    "id": "legacy-007",
+    "src": "/images/gallery/Curtains-010.jpg",
+    "category": "Curtains",
+    "alt": "Custom made curtains for stylish modern home interiors",
+    "createdAt": "2026-05-31T23:54:00.000Z"
+  },
+  {
+    "id": "legacy-008",
+    "src": "/images/gallery/Curtains-012.jpg",
+    "category": "Curtains",
+    "alt": "Premium curtain installation for modern homes in Chennai",
+    "createdAt": "2026-05-31T23:53:00.000Z"
+  },
+  {
+    "id": "legacy-009",
+    "src": "/images/gallery/Curtains-014.jpg",
+    "category": "Curtains",
+    "alt": "Modern sheer window curtains for natural daylight interiors",
+    "createdAt": "2026-05-31T23:52:00.000Z"
+  },
+  {
+    "id": "legacy-010",
+    "src": "/images/gallery/Curtains-017.jpg",
+    "category": "Curtains",
+    "alt": "Custom designer curtains for modern villas and apartments",
+    "createdAt": "2026-05-31T23:51:00.000Z"
+  },
+  {
+    "id": "legacy-011",
+    "src": "/images/gallery/Curtains-018.jpg",
+    "category": "Curtains",
+    "alt": "Soft beige curtains with elegant pleated curtain styling",
+    "createdAt": "2026-05-31T23:50:00.000Z"
+  },
+  {
+    "id": "legacy-012",
+    "src": "/images/gallery/Curtains-019.jpg",
+    "category": "Curtains",
+    "alt": "Luxury sheer curtain installation for spacious home interiors",
+    "createdAt": "2026-05-31T23:49:00.000Z"
+  },
+  {
+    "id": "legacy-013",
+    "src": "/images/gallery/Curtains-020.jpg",
+    "category": "Curtains",
+    "alt": "Modern curtain design ideas for premium living room interiors",
+    "createdAt": "2026-05-31T23:48:00.000Z"
+  },
+  {
+    "id": "legacy-014",
+    "src": "/images/gallery/Curtains-021.jpg",
+    "category": "Curtains",
+    "alt": "Elegant custom curtains for modern apartment living rooms",
+    "createdAt": "2026-05-31T23:47:00.000Z"
+  },
+  {
+    "id": "legacy-015",
+    "src": "/images/gallery/Curtains-022.jpg",
+    "category": "Curtains",
+    "alt": "Premium sheer curtains for bright and airy home interiors",
+    "createdAt": "2026-05-31T23:46:00.000Z"
+  },
+  {
+    "id": "legacy-016",
+    "src": "/images/gallery/Curtains-023.jpg",
+    "category": "Curtains",
+    "alt": "Modern blackout curtains for stylish bedroom window designs",
+    "createdAt": "2026-05-31T23:45:00.000Z"
+  },
+  {
+    "id": "legacy-017",
+    "src": "/images/gallery/Curtains-024.jpg",
+    "category": "Curtains",
+    "alt": "Luxury double layer curtains with sheer fabric combination",
+    "createdAt": "2026-05-31T23:44:00.000Z"
+  },
+  {
+    "id": "legacy-018",
+    "src": "/images/gallery/Curtains-025.jpg",
+    "category": "Curtains",
+    "alt": "Designer living room curtains for contemporary home interiors",
+    "createdAt": "2026-05-31T23:43:00.000Z"
+  },
+  {
+    "id": "legacy-019",
+    "src": "/images/gallery/Curtains-026.jpg",
+    "category": "Curtains",
+    "alt": "Soft white curtains for elegant modern apartment interiors",
+    "createdAt": "2026-05-31T23:42:00.000Z"
+  },
+  {
+    "id": "legacy-020",
+    "src": "/images/gallery/Curtains-027.jpg",
+    "category": "Curtains",
+    "alt": "Custom made window curtains with premium fabric finish",
+    "createdAt": "2026-05-31T23:41:00.000Z"
+  },
+  {
+    "id": "legacy-021",
+    "src": "/images/gallery/Curtains-028.jpg",
+    "category": "Curtains",
+    "alt": "Floor to ceiling sheer curtains for luxury homes in Chennai",
+    "createdAt": "2026-05-31T23:40:00.000Z"
+  },
+  {
+    "id": "legacy-022",
+    "src": "/images/gallery/Curtains-029.jpg",
+    "category": "Curtains",
+    "alt": "Modern taupe curtains with soft sheer curtain layering",
+    "createdAt": "2026-05-31T23:39:00.000Z"
+  },
+  {
+    "id": "legacy-023",
+    "src": "/images/gallery/Curtains-030.jpg",
+    "category": "Curtains",
+    "alt": "Premium curtain installation services for luxury interiors",
+    "createdAt": "2026-05-31T23:38:00.000Z"
+  },
+  {
+    "id": "legacy-024",
+    "src": "/images/gallery/Curtains-031.jpg",
+    "category": "Curtains",
+    "alt": "Elegant beige blackout curtains for modern living spaces",
+    "createdAt": "2026-05-31T23:37:00.000Z"
+  },
+  {
+    "id": "legacy-025",
+    "src": "/images/gallery/Curtains-032.jpg",
+    "category": "Curtains",
+    "alt": "Stylish home curtains with contemporary interior curtain design",
+    "createdAt": "2026-05-31T23:36:00.000Z"
+  },
+  {
+    "id": "legacy-026",
+    "src": "/images/gallery/Curtains-043.jpg",
+    "category": "Curtains",
+    "alt": "Modern blackout curtains for stylish bedroom interiors",
+    "createdAt": "2026-05-31T23:35:00.000Z"
+  },
+  {
+    "id": "legacy-027",
+    "src": "/images/gallery/Curtains-044.jpg",
+    "category": "Curtains",
+    "alt": "Custom window curtain installation for luxury homes in Chennai",
+    "createdAt": "2026-05-31T23:34:00.000Z"
+  },
+  {
+    "id": "legacy-028",
+    "src": "/images/gallery/Curtains-046.jpg",
+    "category": "Curtains",
+    "alt": "Soft beige curtains for premium apartment interiors",
+    "createdAt": "2026-05-31T23:33:00.000Z"
+  },
+  {
+    "id": "legacy-029",
+    "src": "/images/gallery/Curtains-047.jpg",
+    "category": "Curtains",
+    "alt": "Designer curtains for contemporary living room interiors",
+    "createdAt": "2026-05-31T23:32:00.000Z"
+  },
+  {
+    "id": "legacy-030",
+    "src": "/images/gallery/Curtains-048.jpg",
+    "category": "Curtains",
+    "alt": "Luxury floor to ceiling curtains for modern home styling",
+    "createdAt": "2026-05-31T23:31:00.000Z"
+  },
+  {
+    "id": "legacy-031",
+    "src": "/images/gallery/Curtains-049.jpg",
+    "category": "Curtains",
+    "alt": "Modern sheer curtains for elegant window decoration",
+    "createdAt": "2026-05-31T23:30:00.000Z"
+  },
+  {
+    "id": "legacy-032",
+    "src": "/images/gallery/Curtains-050.jpg",
+    "category": "Curtains",
+    "alt": "Premium custom made curtains for stylish home interiors",
+    "createdAt": "2026-05-31T23:29:00.000Z"
+  },
+  {
+    "id": "legacy-033",
+    "src": "/images/gallery/Curtains-073.jpg",
+    "category": "Curtains",
+    "alt": "Soft white curtains with contemporary interior styling",
+    "createdAt": "2026-05-31T23:28:00.000Z"
+  },
+  {
+    "id": "legacy-034",
+    "src": "/images/gallery/Curtains-074.jpg",
+    "category": "Curtains",
+    "alt": "Elegant custom blackout curtains for bedroom interiors",
+    "createdAt": "2026-05-31T23:27:00.000Z"
+  },
+  {
+    "id": "legacy-035",
+    "src": "/images/gallery/Curtains-075.jpg",
+    "category": "Curtains",
+    "alt": "Luxury full length curtains for spacious modern homes",
+    "createdAt": "2026-05-31T23:26:00.000Z"
+  },
+  {
+    "id": "legacy-036",
+    "src": "/images/gallery/Curtains-076.jpg",
+    "category": "Curtains",
+    "alt": "Premium sheer curtain installation for elegant interiors",
+    "createdAt": "2026-05-31T23:25:00.000Z"
+  },
+  {
+    "id": "legacy-037",
+    "src": "/images/gallery/Curtains-077.jpg",
+    "category": "Curtains",
+    "alt": "Modern apartment curtains with stylish layered curtain design",
+    "createdAt": "2026-05-31T23:24:00.000Z"
+  },
+  {
+    "id": "legacy-038",
+    "src": "/images/gallery/Curtains-078.jpg",
+    "category": "Curtains",
+    "alt": "Designer taupe curtains for luxury living room interiors",
+    "createdAt": "2026-05-31T23:23:00.000Z"
+  },
+  {
+    "id": "legacy-039",
+    "src": "/images/gallery/Curtains-079.jpg",
+    "category": "Curtains",
+    "alt": "Custom made curtains for premium contemporary interiors",
+    "createdAt": "2026-05-31T23:22:00.000Z"
+  },
+  {
+    "id": "legacy-040",
+    "src": "/images/gallery/Curtains-080.jpg",
+    "category": "Curtains",
+    "alt": "Elegant modern curtains for stylish window decoration",
+    "createdAt": "2026-05-31T23:21:00.000Z"
+  },
+  {
+    "id": "legacy-041",
+    "src": "/images/gallery/Curtains-081.jpg",
+    "category": "Curtains",
+    "alt": "Luxury blackout curtains with soft sheer layering",
+    "createdAt": "2026-05-31T23:20:00.000Z"
+  },
+  {
+    "id": "legacy-042",
+    "src": "/images/gallery/Curtains-082.jpg",
+    "category": "Curtains",
+    "alt": "Premium curtain solutions for modern apartment interiors",
+    "createdAt": "2026-05-31T23:19:00.000Z"
+  },
+  {
+    "id": "legacy-043",
+    "src": "/images/gallery/Curtains-083.jpg",
+    "category": "Curtains",
+    "alt": "Modern sheer curtains with elegant natural lighting effect",
+    "createdAt": "2026-05-31T23:18:00.000Z"
+  },
+  {
+    "id": "legacy-044",
+    "src": "/images/gallery/Curtains-084.jpg",
+    "category": "Curtains",
+    "alt": "Designer living room curtain installation for luxury homes",
+    "createdAt": "2026-05-31T23:17:00.000Z"
+  },
+  {
+    "id": "legacy-045",
+    "src": "/images/gallery/Curtains-085.jpg",
+    "category": "Curtains",
+    "alt": "Soft beige blackout curtains for premium home interiors",
+    "createdAt": "2026-05-31T23:16:00.000Z"
+  },
+  {
+    "id": "legacy-046",
+    "src": "/images/gallery/Curtains-086.jpg",
+    "category": "Curtains",
+    "alt": "Elegant window curtains for modern luxury apartments",
+    "createdAt": "2026-05-31T23:15:00.000Z"
+  },
+  {
+    "id": "legacy-047",
+    "src": "/images/gallery/Curtains-087.jpg",
+    "category": "Curtains",
+    "alt": "Luxury sheer curtains for contemporary living room styling",
+    "createdAt": "2026-05-31T23:14:00.000Z"
+  },
+  {
+    "id": "legacy-048",
+    "src": "/images/gallery/Curtains-088.jpg",
+    "category": "Curtains",
+    "alt": "Modern custom curtains with premium pleated fabric finish",
+    "createdAt": "2026-05-31T23:13:00.000Z"
+  },
+  {
+    "id": "legacy-049",
+    "src": "/images/gallery/Curtains-089.jpg",
+    "category": "Curtains",
+    "alt": "Designer blackout curtains for elegant bedroom interiors",
+    "createdAt": "2026-05-31T23:12:00.000Z"
+  },
+  {
+    "id": "legacy-050",
+    "src": "/images/gallery/Curtains-090.jpg",
+    "category": "Curtains",
+    "alt": "Premium floor to ceiling curtains for stylish modern homes",
+    "createdAt": "2026-05-31T23:11:00.000Z"
+  },
+  {
+    "id": "legacy-051",
+    "src": "/images/gallery/Curtains-091.jpg",
+    "category": "Curtains",
+    "alt": "Luxury sheer curtains with soft natural light styling",
+    "createdAt": "2026-05-31T23:10:00.000Z"
+  },
+  {
+    "id": "legacy-052",
+    "src": "/images/gallery/Curtains-092.jpg",
+    "category": "Curtains",
+    "alt": "Elegant living room curtains with modern fabric texture",
+    "createdAt": "2026-05-31T23:09:00.000Z"
+  },
+  {
+    "id": "legacy-053",
+    "src": "/images/gallery/Curtains-093.jpg",
+    "category": "Curtains",
+    "alt": "Custom stitched curtains for contemporary home interiors",
+    "createdAt": "2026-05-31T23:08:00.000Z"
+  },
+  {
+    "id": "legacy-054",
+    "src": "/images/gallery/Curtains-094.jpg",
+    "category": "Curtains",
+    "alt": "Modern window curtains with premium blackout fabric",
+    "createdAt": "2026-05-31T23:07:00.000Z"
+  },
+  {
+    "id": "legacy-055",
+    "src": "/images/gallery/Curtains-095.jpg",
+    "category": "Curtains",
+    "alt": "Double layer sheer and blackout curtains for luxury spaces",
+    "createdAt": "2026-05-31T23:06:00.000Z"
+  },
+  {
+    "id": "legacy-056",
+    "src": "/images/gallery/Curtains-096.jpg",
+    "category": "Curtains",
+    "alt": "Minimal modern curtains installed for bright apartment interiors",
+    "createdAt": "2026-05-31T23:05:00.000Z"
+  },
+  {
+    "id": "legacy-057",
+    "src": "/images/gallery/Curtains-097.jpg",
+    "category": "Curtains",
+    "alt": "Tailor made curtains with elegant pleated finish",
+    "createdAt": "2026-05-31T23:04:00.000Z"
+  },
+  {
+    "id": "legacy-058",
+    "src": "/images/gallery/Curtains-098.jpg",
+    "category": "Curtains",
+    "alt": "Premium bedroom curtains with soft fabric draping",
+    "createdAt": "2026-05-31T23:03:00.000Z"
+  },
+  {
+    "id": "legacy-059",
+    "src": "/images/gallery/Curtains-099.jpg",
+    "category": "Curtains",
+    "alt": "Luxury custom curtains for modern residential interiors",
+    "createdAt": "2026-05-31T23:02:00.000Z"
+  },
+  {
+    "id": "legacy-060",
+    "src": "/images/gallery/Curtains-100.jpg",
+    "category": "Curtains",
+    "alt": "Contemporary sheer curtains for spacious living rooms",
+    "createdAt": "2026-05-31T23:01:00.000Z"
+  },
+  {
+    "id": "legacy-061",
+    "src": "/images/gallery/Curtains-101.jpg",
+    "category": "Curtains",
+    "alt": "Elegant blackout curtains with premium stitching detail",
+    "createdAt": "2026-05-31T23:00:00.000Z"
+  },
+  {
+    "id": "legacy-062",
+    "src": "/images/gallery/Curtains-102.jpg",
+    "category": "Curtains",
+    "alt": "Soft neutral tone curtains for luxury apartment styling",
+    "createdAt": "2026-05-31T22:59:00.000Z"
+  },
+  {
+    "id": "legacy-063",
+    "src": "/images/gallery/Curtains-103.jpg",
+    "category": "Curtains",
+    "alt": "Elegant sheer curtains with premium pleated detailing",
+    "createdAt": "2026-05-31T22:58:00.000Z"
+  },
+  {
+    "id": "legacy-064",
+    "src": "/images/gallery/Curtains-104.jpg",
+    "category": "Curtains",
+    "alt": "Modern blackout curtains for stylish bedroom interiors",
+    "createdAt": "2026-05-31T22:57:00.000Z"
+  },
+  {
+    "id": "legacy-065",
+    "src": "/images/gallery/Curtains-105.jpg",
+    "category": "Curtains",
+    "alt": "Luxury window curtains with soft fabric draping finish",
+    "createdAt": "2026-05-31T22:56:00.000Z"
+  },
+  {
+    "id": "legacy-066",
+    "src": "/images/gallery/Curtains-106.jpg",
+    "category": "Curtains",
+    "alt": "Premium custom curtains installed for contemporary homes",
+    "createdAt": "2026-05-31T22:55:00.000Z"
+  },
+  {
+    "id": "legacy-067",
+    "src": "/images/gallery/Curtains-107.jpg",
+    "category": "Curtains",
+    "alt": "Minimal modern curtains with elegant floor length styling",
+    "createdAt": "2026-05-31T22:54:00.000Z"
+  },
+  {
+    "id": "legacy-068",
+    "src": "/images/gallery/Curtains-108.jpg",
+    "category": "Curtains",
+    "alt": "Designer sheer curtains creating bright natural interiors",
+    "createdAt": "2026-05-31T22:53:00.000Z"
+  },
+  {
+    "id": "legacy-069",
+    "src": "/images/gallery/Curtains-109.jpg",
+    "category": "Curtains",
+    "alt": "Double layer curtains with blackout and sheer combination",
+    "createdAt": "2026-05-31T22:52:00.000Z"
+  },
+  {
+    "id": "legacy-070",
+    "src": "/images/gallery/Curtains-110.jpg",
+    "category": "Curtains",
+    "alt": "Premium pleated curtains with luxury fabric texture",
+    "createdAt": "2026-05-31T22:51:00.000Z"
+  },
+  {
+    "id": "legacy-071",
+    "src": "/images/gallery/Curtains-111.jpg",
+    "category": "Curtains",
+    "alt": "Modern living room curtains with elegant neutral tones",
+    "createdAt": "2026-05-31T22:50:00.000Z"
+  },
+  {
+    "id": "legacy-073",
+    "src": "/images/gallery/Curtains-113.jpg",
+    "category": "Curtains",
+    "alt": "Soft white sheer curtains for premium apartment windows",
+    "createdAt": "2026-05-31T22:48:00.000Z"
+  },
+  {
+    "id": "legacy-074",
+    "src": "/images/gallery/Curtains-114.jpg",
+    "category": "Curtains",
+    "alt": "Luxury blackout curtains with premium stitching detail",
+    "createdAt": "2026-05-31T22:47:00.000Z"
+  },
+  {
+    "id": "legacy-075",
+    "src": "/images/gallery/Curtains-115.jpg",
+    "category": "Curtains",
+    "alt": "Elegant floor to ceiling curtains for modern homes",
+    "createdAt": "2026-05-31T22:46:00.000Z"
+  },
+  {
+    "id": "legacy-076",
+    "src": "/images/gallery/Curtains-116.jpg",
+    "category": "Curtains",
+    "alt": "Custom designer curtains with soft pleated finish",
+    "createdAt": "2026-05-31T22:45:00.000Z"
+  },
+  {
+    "id": "legacy-077",
+    "src": "/images/gallery/Curtains-117.jpg",
+    "category": "Curtains",
+    "alt": "Premium sheer curtain styling for bright living spaces",
+    "createdAt": "2026-05-31T22:44:00.000Z"
+  },
+  {
+    "id": "legacy-078",
+    "src": "/images/gallery/Curtains-118.jpg",
+    "category": "Curtains",
+    "alt": "Modern textured curtains installed for luxury interiors",
+    "createdAt": "2026-05-31T22:43:00.000Z"
+  },
+  {
+    "id": "legacy-079",
+    "src": "/images/gallery/Curtains-119.jpg",
+    "category": "Curtains",
+    "alt": "Elegant blackout curtains with contemporary fabric design",
+    "createdAt": "2026-05-31T22:42:00.000Z"
+  },
+  {
+    "id": "legacy-080",
+    "src": "/images/gallery/Curtains-120.jpg",
+    "category": "Curtains",
+    "alt": "Luxury apartment curtains with sheer layered styling",
+    "createdAt": "2026-05-31T22:41:00.000Z"
+  },
+  {
+    "id": "legacy-081",
+    "src": "/images/gallery/Curtains-121.jpg",
+    "category": "Curtains",
+    "alt": "Soft neutral curtains with premium custom tailoring",
+    "createdAt": "2026-05-31T22:40:00.000Z"
+  },
+  {
+    "id": "legacy-082",
+    "src": "/images/gallery/Curtains-122.jpg",
+    "category": "Curtains",
+    "alt": "Modern pleated curtains for stylish bedroom interiors",
+    "createdAt": "2026-05-31T22:39:00.000Z"
+  },
+  {
+    "id": "legacy-083",
+    "src": "/images/gallery/Curtains-123.jpg",
+    "category": "Curtains",
+    "alt": "Premium custom window curtains with elegant finish",
+    "createdAt": "2026-05-31T22:38:00.000Z"
+  },
+  {
+    "id": "legacy-084",
+    "src": "/images/gallery/Curtains-124.jpg",
+    "category": "Curtains",
+    "alt": "Designer sheer and blackout curtains for luxury homes",
+    "createdAt": "2026-05-31T22:37:00.000Z"
+  },
+  {
+    "id": "legacy-085",
+    "src": "/images/gallery/Curtains-125.jpg",
+    "category": "Curtains",
+    "alt": "Minimal curtain styling for modern residential interiors",
+    "createdAt": "2026-05-31T22:36:00.000Z"
+  },
+  {
+    "id": "legacy-086",
+    "src": "/images/gallery/Curtains-126.jpg",
+    "category": "Curtains",
+    "alt": "Luxury floor length curtains with premium fabric texture",
+    "createdAt": "2026-05-31T22:35:00.000Z"
+  },
+  {
+    "id": "legacy-087",
+    "src": "/images/gallery/Curtains-127.jpg",
+    "category": "Curtains",
+    "alt": "Tailor made blackout curtains with elegant pleat detailing",
+    "createdAt": "2026-05-31T22:34:00.000Z"
+  },
+  {
+    "id": "legacy-088",
+    "src": "/images/gallery/Curtains-128.jpg",
+    "category": "Curtains",
+    "alt": "Bright white sheer curtains for modern apartment windows",
+    "createdAt": "2026-05-31T22:33:00.000Z"
+  },
+  {
+    "id": "legacy-089",
+    "src": "/images/gallery/Curtains-129.jpg",
+    "category": "Curtains",
+    "alt": "Premium neutral tone curtains for spacious interiors",
+    "createdAt": "2026-05-31T22:32:00.000Z"
+  },
+  {
+    "id": "legacy-090",
+    "src": "/images/gallery/Curtains-130.jpg",
+    "category": "Curtains",
+    "alt": "Modern luxury curtains with layered sheer combination",
+    "createdAt": "2026-05-31T22:31:00.000Z"
+  },
+  {
+    "id": "legacy-091",
+    "src": "/images/gallery/Curtains-131.jpg",
+    "category": "Curtains",
+    "alt": "Elegant pleated curtains installed for contemporary homes",
+    "createdAt": "2026-05-31T22:30:00.000Z"
+  },
+  {
+    "id": "legacy-092",
+    "src": "/images/gallery/Curtains-132.jpg",
+    "category": "Curtains",
+    "alt": "Designer bedroom curtains with premium blackout fabric",
+    "createdAt": "2026-05-31T22:29:00.000Z"
+  },
+  {
+    "id": "legacy-093",
+    "src": "/images/gallery/Curtains-133.jpg",
+    "category": "Curtains",
+    "alt": "Custom stitched curtains with modern luxury styling",
+    "createdAt": "2026-05-31T22:28:00.000Z"
+  },
+  {
+    "id": "legacy-094",
+    "src": "/images/gallery/Curtains-134.jpg",
+    "category": "Curtains",
+    "alt": "Soft sheer curtains for elegant daylight interiors",
+    "createdAt": "2026-05-31T22:27:00.000Z"
+  },
+  {
+    "id": "legacy-095",
+    "src": "/images/gallery/Curtains-135.jpg",
+    "category": "Curtains",
+    "alt": "Luxury modern curtains with premium fabric draping",
+    "createdAt": "2026-05-31T22:26:00.000Z"
+  },
+  {
+    "id": "legacy-096",
+    "src": "/images/gallery/Curtains-136.jpg",
+    "category": "Curtains",
+    "alt": "Elegant living room curtains with custom tailored finish",
+    "createdAt": "2026-05-31T22:25:00.000Z"
+  },
+  {
+    "id": "legacy-097",
+    "src": "/images/gallery/Curtains-137.jpg",
+    "category": "Curtains",
+    "alt": "Premium blackout curtains for stylish modern bedrooms",
+    "createdAt": "2026-05-31T22:24:00.000Z"
+  },
+  {
+    "id": "legacy-098",
+    "src": "/images/gallery/Curtains-138.jpg",
+    "category": "Curtains",
+    "alt": "Modern sheer curtain installation for luxury apartments",
+    "createdAt": "2026-05-31T22:23:00.000Z"
+  },
+  {
+    "id": "legacy-099",
+    "src": "/images/gallery/Curtains-139.jpg",
+    "category": "Curtains",
+    "alt": "Soft neutral curtains with elegant layered styling",
+    "createdAt": "2026-05-31T22:22:00.000Z"
+  },
+  {
+    "id": "legacy-100",
+    "src": "/images/gallery/Curtains-140.jpg",
+    "category": "Curtains",
+    "alt": "Luxury pleated curtains with premium residential finish",
+    "createdAt": "2026-05-31T22:21:00.000Z"
+  },
+  {
+    "id": "legacy-101",
+    "src": "/images/gallery/Curtains-141.jpg",
+    "category": "Curtains",
+    "alt": "Elegant modern curtains with soft neutral fabric styling",
+    "createdAt": "2026-05-31T22:20:00.000Z"
+  },
+  {
+    "id": "legacy-102",
+    "src": "/images/gallery/Curtains-142.jpg",
+    "category": "Curtains",
+    "alt": "Premium blackout curtains for stylish contemporary bedrooms",
+    "createdAt": "2026-05-31T22:19:00.000Z"
+  },
+  {
+    "id": "legacy-103",
+    "src": "/images/gallery/Curtains-143.jpg",
+    "category": "Curtains",
+    "alt": "Custom sheer curtains with elegant natural light finish",
+    "createdAt": "2026-05-31T22:18:00.000Z"
+  },
+  {
+    "id": "legacy-104",
+    "src": "/images/gallery/Curtains-144.jpg",
+    "category": "Curtains",
+    "alt": "Modern floor length curtains with luxury fabric texture",
+    "createdAt": "2026-05-31T22:17:00.000Z"
+  },
+  {
+    "id": "legacy-105",
+    "src": "/images/gallery/Curtains-145.jpg",
+    "category": "Curtains",
+    "alt": "Tailor made curtains with premium pleated detailing",
+    "createdAt": "2026-05-31T22:16:00.000Z"
+  },
+  {
+    "id": "legacy-106",
+    "src": "/images/gallery/Curtains-146.jpg",
+    "category": "Curtains",
+    "alt": "Soft white sheer curtains for spacious apartment interiors",
+    "createdAt": "2026-05-31T22:15:00.000Z"
+  },
+  {
+    "id": "legacy-107",
+    "src": "/images/gallery/Curtains-147.jpg",
+    "category": "Curtains",
+    "alt": "Elegant living room curtains with modern layered styling",
+    "createdAt": "2026-05-31T22:14:00.000Z"
+  },
+  {
+    "id": "legacy-108",
+    "src": "/images/gallery/Curtains-148.jpg",
+    "category": "Curtains",
+    "alt": "Luxury blackout curtains with premium stitching finish",
+    "createdAt": "2026-05-31T22:13:00.000Z"
+  },
+  {
+    "id": "legacy-109",
+    "src": "/images/gallery/Curtains-149.jpg",
+    "category": "Curtains",
+    "alt": "Designer curtains installed for contemporary residential interiors",
+    "createdAt": "2026-05-31T22:12:00.000Z"
+  },
+  {
+    "id": "legacy-110",
+    "src": "/images/gallery/Curtains-150.jpg",
+    "category": "Curtains",
+    "alt": "Minimal modern curtains with elegant soft draping",
+    "createdAt": "2026-05-31T22:11:00.000Z"
+  },
+  {
+    "id": "legacy-111",
+    "src": "/images/gallery/Curtains-151.jpg",
+    "category": "Curtains",
+    "alt": "Premium sheer curtain installation for bright modern homes",
+    "createdAt": "2026-05-31T22:10:00.000Z"
+  },
+  {
+    "id": "legacy-112",
+    "src": "/images/gallery/Curtains-152.jpg",
+    "category": "Curtains",
+    "alt": "Double layer curtains with blackout and sheer combination styling",
+    "createdAt": "2026-05-31T22:09:00.000Z"
+  },
+  {
+    "id": "legacy-113",
+    "src": "/images/gallery/Curtains-153.jpg",
+    "category": "Curtains",
+    "alt": "Luxury custom curtains with soft neutral tone finish",
+    "createdAt": "2026-05-31T22:08:00.000Z"
+  },
+  {
+    "id": "legacy-114",
+    "src": "/images/gallery/Curtains-154.jpg",
+    "category": "Curtains",
+    "alt": "Modern pleated curtains for elegant bedroom interiors",
+    "createdAt": "2026-05-31T22:07:00.000Z"
+  },
+  {
+    "id": "legacy-115",
+    "src": "/images/gallery/Curtains-155.jpeg",
+    "category": "Curtains",
+    "alt": "Premium residential curtains with contemporary styling",
+    "createdAt": "2026-05-31T22:06:00.000Z"
+  },
+  {
+    "id": "legacy-116",
+    "src": "/images/gallery/Curtains-156.jpeg",
+    "category": "Curtains",
+    "alt": "Elegant sheer curtains creating bright luxury interiors",
+    "createdAt": "2026-05-31T22:05:00.000Z"
+  },
+  {
+    "id": "legacy-117",
+    "src": "/images/gallery/Curtains-157.jpg",
+    "category": "Curtains",
+    "alt": "Designer blackout curtains with premium fabric texture",
+    "createdAt": "2026-05-31T22:04:00.000Z"
+  },
+  {
+    "id": "legacy-118",
+    "src": "/images/gallery/Curtains-158.jpg",
+    "category": "Curtains",
+    "alt": "Luxury apartment curtains with elegant layered finish",
+    "createdAt": "2026-05-31T22:03:00.000Z"
+  },
+  {
+    "id": "legacy-119",
+    "src": "/images/gallery/Curtains-159.jpeg",
+    "category": "Curtains",
+    "alt": "Modern custom curtains with soft premium draping",
+    "createdAt": "2026-05-31T22:02:00.000Z"
+  },
+  {
+    "id": "legacy-120",
+    "src": "/images/gallery/Curtains-161.jpg",
+    "category": "Curtains",
+    "alt": "Premium sheer curtains with elegant daylight styling",
+    "createdAt": "2026-05-31T22:01:00.000Z"
+  }
+]

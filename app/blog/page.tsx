@@ -57,6 +57,7 @@ export default function BlogPage() {
                       src={post.coverImage || "/images/curtains.png"}
                       alt={post.title}
                       fill
+                      unoptimized={(post.coverImage || "").startsWith("/api/uploads/")}
                       sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover group-hover:scale-105 transition duration-700"
                     />

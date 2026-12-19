@@ -11,7 +11,9 @@ import HomeCTA from "./components/HomeCTA";
 import Footer from "./components/Footer";
 import FloatingCTA from "./components/FloatingCTA";
 import AICurtainRecommendation from "./components/AICurtainRecommendation";
-import dynamic from "next/dynamic";
+import { getGalleryItems } from "@/lib/gallery";
+
+export const dynamic = "force-dynamic";
 
 
 export const metadata: Metadata = {
@@ -32,6 +34,8 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
+  const galleryItems = getGalleryItems();
+
   return (
     <main className="min-h-screen bg-black text-white selection:bg-[#f26522]/30 overflow-hidden">
       <Header />
@@ -39,7 +43,7 @@ export default function Home() {
       <AICurtainRecommendation />
       <TrustBar />
       <PremiumServices />
-          <Gallery />
+      <Gallery initialItems={galleryItems} />
       <ProcessSection />
       <HomeTestimonials />
      
